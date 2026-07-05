@@ -21,8 +21,8 @@ def traverse_dir():
     with open(cmake_file, 'w') as f:
         f.write("cmake_minimum_required(VERSION 3.23)\n")
         f.write("project(project)\n")
-        f.write("add_executeable(project)\n")
-        f.write("target_sources(" + "\n" + " " * 2 + "PRIVATE\n")
+        f.write("add_executable(project)\n")
+        f.write("target_sources(project" + "\n" + " " * 2 + "PRIVATE\n")
         for root, dirs, files in os.walk(root_dir):
             if any(dir in root for dir in exclude_dirs):
                 continue
@@ -30,6 +30,7 @@ def traverse_dir():
                 for file in files:
                     if file.endswith(".c"):
                         full_filename = os.path.join(root, file)
+                        full_filename = full_filename.replace("\\", "/")
                         print(f"Found file {full_filename}")
                         f.write(" " * 4 + full_filename + "\n")
         f.write(")\n")
