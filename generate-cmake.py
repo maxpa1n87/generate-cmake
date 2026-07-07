@@ -5,14 +5,18 @@ def traverse_dir():
     root_dir = None
     exclude_dirs = None
     cmake_file = "CMakeLists.txt"
-    if sys.argv[1]:
+    extensions = ".c .cpp .rc"
+    if len(sys.argv) >=2 and sys.argv[1]:
         root_dir = sys.argv[1]
     else:
         print("Specify root dir")
         exit(0)
-    if sys.argv[2]:
+    if len(sys.argv) >= 3 and sys.argv[2]:
         exclude_dirs = sys.argv[2].split()
         print(exclude_dirs)
+    if len(sys.argv) >= 4 and sys.argv[3]:
+        extensions = sys.argv[3].split()
+        print(extensions)
     print(f"Using root dir {root_dir}")
     print(f"Using file {cmake_file}")
     if os.path.isfile(cmake_file):
@@ -28,7 +32,7 @@ def traverse_dir():
                 continue
             else:
                 for file in files:
-                    if file.endswith(".c"):
+                    if file.endswith(tuple(extensions)):
                         full_filename = os.path.join(root, file)
                         full_filename = full_filename.replace("\\", "/")
                         print(f"Found file {full_filename}")
